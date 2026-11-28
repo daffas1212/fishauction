@@ -59,6 +59,15 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    /**
+     * Check if user has completed their profile (no_telepon & alamat filled).
+     * Required before placing a bid.
+     */
+    public function hasCompleteProfile(): bool
+    {
+        return ! empty($this->no_telepon) && ! empty($this->alamat);
+    }
+
     // ── Relationships ───────────────────────────────────
 
     public function bids(): HasMany
