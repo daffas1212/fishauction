@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('auctions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('fish_id')->constrained('fish')->cascadeOnDelete();
+            $table->decimal('harga_awal', 15, 2);
+            $table->decimal('kelipatan_bid', 15, 2);
+            $table->decimal('harga_tertinggi', 15, 2)->default(0);
+            $table->dateTime('waktu_mulai');
+            $table->dateTime('waktu_selesai');
+            $table->unsignedInteger('batas_bayar_jam')->default(24);
+            $table->enum('status', ['terjadwal', 'aktif', 'selesai', 'batal'])->default('terjadwal');
+            $table->foreignId('pemenang_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
         });
     }

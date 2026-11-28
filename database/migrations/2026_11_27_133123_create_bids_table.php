@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('bids', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('auction_id')->constrained('auctions')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->decimal('nominal', 15, 2);
             $table->timestamps();
         });
     }
