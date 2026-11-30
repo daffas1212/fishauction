@@ -17,8 +17,9 @@ class ProfileUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
             'username' => [
+                'sometimes',
                 'required',
                 'string',
                 'max:255',
@@ -26,6 +27,7 @@ class ProfileUpdateRequest extends FormRequest
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
             'email' => [
+                'sometimes',
                 'required',
                 'string',
                 'lowercase',
@@ -33,8 +35,15 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
-            'no_telepon' => ['nullable', 'string', 'max:20'],
-            'alamat'     => ['nullable', 'string', 'max:1000'],
+            'no_telepon' => ['sometimes', 'nullable', 'regex:/^\+?[0-9]{9,15}$/'],
+            'alamat'     => ['sometimes', 'nullable', 'string', 'max:1000'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'no_telepon.regex' => 'Nomor HP/WhatsApp harus berupa 9-15 digit angka (boleh diawali +).',
         ];
     }
 }

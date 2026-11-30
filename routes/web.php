@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\AuctionController;
+use App\Http\Controllers\BidController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\FishController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LelangController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 
 // ── Public / Guest ──────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/lelang/{auction}', [LelangController::class, 'show'])->name('lelang.show');
 
 // ── Google OAuth ────────────────────────────────────────
 Route::middleware('guest')->group(function () {
@@ -35,6 +38,9 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+
+    Route::post('/lelang/{auction}/bid', [BidController::class, 'store'])->name('bids.store');
+    Route::get('/riwayat-lelang', [LelangController::class, 'riwayat'])->name('lelang.riwayat');
 });
 
 // ── Admin Routes ────────────────────────────────────────

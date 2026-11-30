@@ -15,6 +15,9 @@
             <div class="flex items-center gap-2 sm:gap-3 text-sm">
                 @auth
                     <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('dashboard') }}" class="px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">Dashboard</a>
+                    @if (auth()->user()->role === 'user')
+                        <a href="{{ route('lelang.riwayat') }}" class="px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">Riwayat</a>
+                    @endif
                     <a href="{{ route('profile.edit') }}" class="px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">Profil</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -74,8 +77,7 @@
                             </div>
 
                             <div class="mt-auto pt-4">
-                                {{-- Placeholder: akan dihubungkan ke halaman detail lelang di Tahap 4 --}}
-                                <a href="#" class="block text-center w-full px-4 py-2 rounded-md bg-indigo-600 text-white text-sm hover:bg-indigo-700">Lihat Detail Lelang</a>
+                                <a href="{{ route('lelang.show', $a) }}" class="block text-center w-full px-4 py-2 rounded-md bg-indigo-600 text-white text-sm hover:bg-indigo-700">Lihat Detail Lelang</a>
                             </div>
                         </div>
                     </div>

@@ -50,7 +50,7 @@
         </div>
 
         <div class="mt-6">
-            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition-all duration-200">
+            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200">
                 Daftar
             </button>
         </div>
@@ -79,7 +79,7 @@
 
     <p class="text-center text-sm text-gray-500 mt-6">
         Sudah punya akun?
-        <a href="{{ route('login') }}" class="font-semibold text-cyan-600 hover:text-cyan-800">
+        <a href="{{ route('login') }}" class="font-semibold text-indigo-600 hover:text-indigo-800">
             Masuk
         </a>
     </p>

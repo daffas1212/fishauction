@@ -31,19 +31,19 @@
         <!-- Remember Me -->
         <div class="flex items-center justify-between mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-cyan-600 shadow-sm focus:ring-cyan-500" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
                 <span class="ms-2 text-sm text-gray-600">Ingat saya</span>
             </label>
 
             @if (Route::has('password.request'))
-                <a class="text-sm text-cyan-600 hover:text-cyan-800 font-medium" href="{{ route('password.request') }}">
+                <a class="text-sm text-indigo-600 hover:text-indigo-800 font-medium" href="{{ route('password.request') }}">
                     Lupa password?
                 </a>
             @endif
         </div>
 
         <div class="mt-6">
-            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition-all duration-200">
+            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200">
                 Masuk
             </button>
         </div>
@@ -72,7 +72,7 @@
 
     <p class="text-center text-sm text-gray-500 mt-6">
         Belum punya akun?
-        <a href="{{ route('register') }}" class="font-semibold text-cyan-600 hover:text-cyan-800">
+        <a href="{{ route('register') }}" class="font-semibold text-indigo-600 hover:text-indigo-800">
             Daftar sekarang
         </a>
     </p>

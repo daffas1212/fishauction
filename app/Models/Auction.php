@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
 
 class Auction extends Model
 {
@@ -55,6 +56,54 @@ class Auction extends Model
             ->where('waktu_mulai', '<=', now())
             ->where('waktu_selesai', '>', now())
             ->update(['status' => 'aktif']);
+    }
+
+    public static function closeExpired(): int
+    {
+        $ids = static::whereIn('status', ['aktif', 'terjadwal'])
+            ->where('waktu_selesai', '<=', now())
+            ->pluck('id');
+
+        foreach ($ids as $id) {
+            DB::transaction(function () use ($id) {
+                $auction = static::lockForUpdate()->find($id);
+
+                if ($auction && in_array($auction->status, ['aktif', 'terjadwal'], true)) {
+                    $auction->close();
+                }
+            });
+        }
+
+        return $ids->count();
+    }
+
+    public function close(): void
+    {
+        $topBid = $this->bids()->orderByDesc('nominal')->orderByDesc('id')->first();
+
+        if (! $topBid) {
+            $this->update(['status' => 'selesai']);
+            $this->fish()->update(['status' => 'tersedia']);
+
+            return;
+        }
+
+        $this->update([
+            'status'          => 'selesai',
+            'pemenang_id'     => $topBid->user_id,
+            'harga_tertinggi' => $topBid->nominal,
+        ]);
+
+        $transaction = Transaction::create([
+            'auction_id'        => $this->id,
+            'user_id'           => $topBid->user_id,
+            'total'             => $topBid->nominal,
+            'batas_waktu_bayar' => now()->addHours($this->batas_bayar_jam),
+            'status'            => 'menunggu_bayar',
+        ]);
+
+        $transaction->payments()->create(['status' => 'pending']);
+        $this->fish()->update(['status' => 'terjual']);
     }
 
     /**
