@@ -44,6 +44,27 @@ class Auction extends Model
         ];
     }
 
+    // ── Helpers ─────────────────────────────────────────
+
+    /**
+     * Sinkronkan lelang terjadwal yang sudah waktunya mulai menjadi aktif.
+     */
+    public static function syncStatuses(): void
+    {
+        static::where('status', 'terjadwal')
+            ->where('waktu_mulai', '<=', now())
+            ->where('waktu_selesai', '>', now())
+            ->update(['status' => 'aktif']);
+    }
+
+    /**
+     * Harga yang ditampilkan: harga tertinggi jika sudah ada bid, selain itu harga awal.
+     */
+    public function getHargaSekarangAttribute()
+    {
+        return (float) $this->harga_tertinggi > 0 ? $this->harga_tertinggi : $this->harga_awal;
+    }
+
     // ── Relationships ───────────────────────────────────
 
     public function fish(): BelongsTo

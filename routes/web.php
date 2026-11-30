@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\AuctionController;
 use App\Http\Controllers\Auth\GoogleController;
+use App\Http\Controllers\FishController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,9 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 // ── Public / Guest ──────────────────────────────────────
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // ── Google OAuth ────────────────────────────────────────
 Route::middleware('guest')->group(function () {
@@ -37,9 +39,10 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
 // ── Admin Routes ────────────────────────────────────────
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('fish', FishController::class)->except(['show']);
+    Route::resource('auctions', AuctionController::class)->only(['index', 'create', 'store', 'show']);
 });
 
 require __DIR__ . '/auth.php';
