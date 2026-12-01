@@ -18,7 +18,6 @@
         <div class="max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @include('admin.partials.flash')
 
-            {{-- Status Banner --}}
             <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
@@ -106,7 +105,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {{-- Kolom Kiri: Rincian Ikan & Pengiriman --}}
                 <div class="space-y-6 lg:col-span-1">
                     <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden border border-gray-100">
                         @if ($fish->foto)
@@ -148,9 +146,7 @@
                     </div>
                 </div>
 
-                {{-- Kolom Kanan: Rekening, Form Upload, Riwayat Pembayaran --}}
                 <div class="space-y-6 lg:col-span-2">
-                    {{-- Informasi Rekening --}}
                     <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
                         <h3 class="font-semibold text-gray-900 mb-3">Informasi Rekening Pembayaran</h3>
                         <p class="text-sm text-gray-600 mb-4">
@@ -167,7 +163,6 @@
                         </div>
                     </div>
 
-                    {{-- Form Upload Bukti Pembayaran --}}
                     @if ($transaction->status === 'menunggu_bayar' && ! $isExpired)
                         <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
                             <h3 class="font-semibold text-gray-900 mb-4">Unggah Bukti Pembayaran</h3>
@@ -214,7 +209,6 @@
                         </div>
                     @endif
 
-                    {{-- Riwayat Bukti Pembayaran --}}
                     <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
                         <h3 class="font-semibold text-gray-900 mb-4">Riwayat Pembayaran</h3>
                         @php

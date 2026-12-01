@@ -45,8 +45,6 @@ class Auction extends Model
         ];
     }
 
-    // ── Helpers ─────────────────────────────────────────
-
     /**
      * Sinkronkan lelang terjadwal yang sudah waktunya mulai menjadi aktif.
      */
@@ -113,8 +111,6 @@ class Auction extends Model
     {
         return (float) $this->harga_tertinggi > 0 ? $this->harga_tertinggi : $this->harga_awal;
     }
-
-    // ── Relationships ───────────────────────────────────
 
     public function fish(): BelongsTo
     {

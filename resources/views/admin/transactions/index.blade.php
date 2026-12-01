@@ -10,7 +10,6 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @include('admin.partials.flash')
 
-            {{-- Ringkasan Cepat --}}
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 px-4 sm:px-0">
                 <a href="{{ route('admin.transactions.index', ['status' => 'menunggu_verifikasi']) }}"
                    class="bg-white rounded-lg shadow-sm p-4 border border-gray-100 hover:border-blue-300 transition">
@@ -34,7 +33,6 @@
                 </a>
             </div>
 
-            {{-- Filter & Pencarian --}}
             <div class="bg-white shadow-sm sm:rounded-lg p-4 border border-gray-100">
                 <form method="GET" action="{{ route('admin.transactions.index') }}" class="flex flex-col sm:flex-row gap-3">
                     <select name="status" class="border-gray-300 rounded-md shadow-sm text-sm focus:border-indigo-500 focus:ring-indigo-500">
@@ -62,7 +60,6 @@
                 </form>
             </div>
 
-            {{-- Tabel Transaksi --}}
             <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50 text-left text-gray-600">

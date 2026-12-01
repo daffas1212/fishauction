@@ -30,8 +30,6 @@ class Bid extends Model
         ];
     }
 
-    // ── Relationships ───────────────────────────────────
-
     public function auction(): BelongsTo
     {
         return $this->belongsTo(Auction::class);

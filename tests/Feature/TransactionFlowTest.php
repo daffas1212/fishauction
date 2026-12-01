@@ -12,7 +12,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class Tahap5TransactionFlowTest extends TestCase
+class TransactionFlowTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -74,7 +74,6 @@ class Tahap5TransactionFlowTest extends TestCase
 
         $transaction = $this->createWonTransaction($buyer);
 
-        // 1. Pembeli mengakses halaman pembayaran
         $this->actingAs($buyer)
             ->get(route('transaksi.show', $transaction))
             ->assertOk()
@@ -82,12 +81,10 @@ class Tahap5TransactionFlowTest extends TestCase
             ->assertSee('1.000.000')
             ->assertSee('Bank BCA');
 
-        // Pembeli lain dilarang mengakses transaksi orang lain
         $this->actingAs($otherBuyer)
             ->get(route('transaksi.show', $transaction))
             ->assertForbidden();
 
-        // 2. Pembeli upload bukti pembayaran valid
         $file = UploadedFile::fake()->image('bukti.png', 400, 400)->size(500);
 
         $this->actingAs($buyer)
@@ -106,12 +103,10 @@ class Tahap5TransactionFlowTest extends TestCase
         $this->assertNotNull($payment->bukti_bayar);
         Storage::disk('local')->assertExists($payment->bukti_bayar);
 
-        // Akses bukti bayar hanya untuk pemilik & admin
         $this->actingAs($buyer)->get(route('pembayaran.bukti', $payment))->assertOk();
         $this->actingAs($admin)->get(route('pembayaran.bukti', $payment))->assertOk();
         $this->actingAs($otherBuyer)->get(route('pembayaran.bukti', $payment))->assertForbidden();
 
-        // 3. Admin menolak dengan alasan -> status kembali menunggu_bayar
         $this->actingAs($admin)
             ->patch(route('admin.transactions.reject', $transaction), [
                 'alasan' => 'Foto bukti transfer buram',
@@ -124,7 +119,6 @@ class Tahap5TransactionFlowTest extends TestCase
         $this->assertSame('ditolak', $payment->status);
         $this->assertSame('Foto bukti transfer buram', $payment->alasan_tolak);
 
-        // Pembeli melihat alasan penolakan & unggah ulang bukti baru
         $this->actingAs($buyer)
             ->get(route('transaksi.show', $transaction))
             ->assertOk()
@@ -143,7 +137,6 @@ class Tahap5TransactionFlowTest extends TestCase
         $this->assertSame('menunggu_verifikasi', $transaction->status);
         $this->assertSame(2, $transaction->payments()->count());
 
-        // 4. Admin menerima pembayaran -> payment valid, transaction diproses
         $this->actingAs($admin)
             ->patch(route('admin.transactions.verify', $transaction))
             ->assertRedirect(route('admin.transactions.show', $transaction));
@@ -153,13 +146,11 @@ class Tahap5TransactionFlowTest extends TestCase
         $this->assertSame('diproses', $transaction->status);
         $this->assertSame('valid', $latestPayment->status);
 
-        // Konfirmasi terima belum boleh sebelum dikirim
         $this->actingAs($buyer)
             ->patch(route('transaksi.terima', $transaction))
             ->assertRedirect(route('transaksi.show', $transaction));
         $this->assertSame('diproses', $transaction->fresh()->status);
 
-        // 5. Admin input kurir & resi -> status dikirim
         $this->actingAs($admin)
             ->patch(route('admin.transactions.ship', $transaction), [
                 'kurir'      => 'JNE',
@@ -171,7 +162,6 @@ class Tahap5TransactionFlowTest extends TestCase
         $this->assertSame('dikirim', $transaction->status);
         $this->assertSame('JNE - JNE123456789', $transaction->nomor_resi);
 
-        // 6. Pembeli konfirmasi "Pesanan Diterima" -> selesai
         $this->actingAs($buyer)
             ->patch(route('transaksi.terima', $transaction))
             ->assertRedirect(route('transaksi.show', $transaction));
@@ -214,14 +204,12 @@ class Tahap5TransactionFlowTest extends TestCase
             'batas_waktu_bayar' => now()->subMinutes(10),
         ]);
 
-        // Command menandai melewati_tenggat
         $this->artisan('transaksi:cek-tenggat')->assertSuccessful();
 
         $transaction->refresh();
         $this->assertSame('melewati_tenggat', $transaction->status);
         $this->assertSame('expired', $transaction->payments()->first()->status);
 
-        // Admin membatalkan transaksi melewati tenggat -> status batal & ikan kembali tersedia
         $this->actingAs($admin)
             ->patch(route('admin.transactions.cancel', $transaction))
             ->assertRedirect(route('admin.transactions.show', $transaction));
@@ -250,13 +238,11 @@ class Tahap5TransactionFlowTest extends TestCase
             'status'            => 'valid',
         ]);
 
-        // Tanpa filter -> total 2.000.000
         $this->actingAs($admin)
             ->get(route('admin.laporan.index'))
             ->assertOk()
             ->assertSee('2.000.000');
 
-        // Filter hari ini saja -> total 1.250.000
         $today = now()->toDateString();
         $this->actingAs($admin)
             ->get(route('admin.laporan.index', [

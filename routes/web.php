@@ -13,23 +13,14 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
-
-// ── Public / Guest ──────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/lelang/{auction}', [LelangController::class, 'show'])->name('lelang.show');
 
-// ── Google OAuth ────────────────────────────────────────
 Route::middleware('guest')->group(function () {
     Route::get('auth/google', [GoogleController::class, 'redirect'])->name('auth.google');
     Route::get('auth/google/callback', [GoogleController::class, 'callback']);
 });
 
-// ── Authenticated (any role) ────────────────────────────
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -37,7 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/pembayaran/{payment}/bukti', [TransactionController::class, 'bukti'])->name('pembayaran.bukti');
 });
 
-// ── User Dashboard (pembeli) ────────────────────────────
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
@@ -52,7 +42,6 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::patch('/transaksi/{transaction}/terima', [TransactionController::class, 'konfirmasiTerima'])->name('transaksi.terima');
 });
 
-// ── Admin Routes ────────────────────────────────────────
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 

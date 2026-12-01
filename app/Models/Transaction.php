@@ -40,8 +40,6 @@ class Transaction extends Model
         ];
     }
 
-    // ── Helpers ─────────────────────────────────────────
-
     /**
      * Tandai transaksi menunggu_bayar yang sudah melewati batas_waktu_bayar sebagai melewati_tenggat.
      */
@@ -121,8 +119,6 @@ class Transaction extends Model
             ? Str::after($this->nomor_resi, ' - ')
             : $this->nomor_resi;
     }
-
-    // ── Relationships ───────────────────────────────────
 
     public function auction(): BelongsTo
     {

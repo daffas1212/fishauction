@@ -25,7 +25,6 @@ class ReportController extends Controller
         $tanggalMulai = $validated['tanggal_mulai'] ?? null;
         $tanggalSelesai = $validated['tanggal_selesai'] ?? null;
 
-        // Query transaksi selesai untuk laporan pendapatan
         $completedQuery = Transaction::where('status', 'selesai');
         if ($tanggalMulai) {
             $completedQuery->whereDate('updated_at', '>=', $tanggalMulai);
@@ -46,7 +45,6 @@ class ReportController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        // Rekap lelang (berdasarkan tanggal selesai jika filter diisi)
         $auctionQuery = Auction::query();
         if ($tanggalMulai) {
             $auctionQuery->whereDate('waktu_selesai', '>=', $tanggalMulai);
@@ -63,7 +61,6 @@ class ReportController extends Controller
             'batal'     => (clone $auctionQuery)->where('status', 'batal')->count(),
         ];
 
-        // Rekap pembayaran
         $paymentQuery = Payment::query();
         if ($tanggalMulai) {
             $paymentQuery->whereDate('updated_at', '>=', $tanggalMulai);
@@ -79,7 +76,6 @@ class ReportController extends Controller
             'expired' => (clone $paymentQuery)->where('status', 'expired')->count(),
         ];
 
-        // Rekap semua status transaksi
         $txQuery = Transaction::query();
         if ($tanggalMulai) {
             $txQuery->whereDate('created_at', '>=', $tanggalMulai);

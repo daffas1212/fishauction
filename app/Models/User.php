@@ -52,8 +52,6 @@ class User extends Authenticatable
         ];
     }
 
-    // ── Helpers ──────────────────────────────────────────
-
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
@@ -67,8 +65,6 @@ class User extends Authenticatable
     {
         return ! empty($this->no_telepon) && ! empty($this->alamat);
     }
-
-    // ── Relationships ───────────────────────────────────
 
     public function bids(): HasMany
     {

@@ -15,7 +15,6 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            {{-- Filter Tanggal --}}
             <div class="bg-white shadow-sm sm:rounded-lg p-5 border border-gray-100 print:hidden">
                 <form method="GET" action="{{ route('admin.laporan.index') }}" class="flex flex-col sm:flex-row sm:items-end gap-4">
                     <div>
@@ -54,7 +53,6 @@
                 </div>
             @endif
 
-            {{-- Ringkasan Pendapatan --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4 sm:px-0">
                 <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
                     <div class="text-xs uppercase tracking-wider text-gray-500">Total Pendapatan Lelang</div>
@@ -78,7 +76,6 @@
                 </div>
             </div>
 
-            {{-- Rekap Lelang, Pembayaran, & Status Transaksi --}}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 px-4 sm:px-0">
                 <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100 text-sm">
                     <h3 class="font-semibold text-gray-900 mb-3">Rekap Data Lelang</h3>
@@ -112,7 +109,6 @@
                 </div>
             </div>
 
-            {{-- Tabel Transaksi Selesai --}}
             <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto border border-gray-100">
                 <div class="px-4 py-4 border-b border-gray-100 flex items-center justify-between">
                     <h3 class="font-semibold text-gray-900">Daftar Transaksi Selesai</h3>

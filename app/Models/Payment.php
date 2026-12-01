@@ -36,8 +36,6 @@ class Payment extends Model
         ];
     }
 
-    // ── Helpers ─────────────────────────────────────────
-
     public function getMetodeNamaAttribute(): ?string
     {
         if (! $this->metode_pembayaran) {
@@ -85,8 +83,6 @@ class Payment extends Model
             default   => 'bg-gray-100 text-gray-700',
         };
     }
-
-    // ── Relationships ───────────────────────────────────
 
     public function transaction(): BelongsTo
     {

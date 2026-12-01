@@ -17,7 +17,6 @@
         <div class="max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @include('admin.partials.flash')
 
-            {{-- Header Status --}}
             <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <div class="text-xs uppercase tracking-wider text-gray-500">Status Transaksi</div>
@@ -35,7 +34,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {{-- Info Pemenang & Ikan --}}
                 <div class="space-y-6 lg:col-span-1">
                     <div class="bg-white shadow-sm sm:rounded-lg p-5 border border-gray-100 text-sm space-y-3">
                         <h3 class="font-semibold text-gray-900">Informasi Pemenang</h3>
@@ -80,9 +78,7 @@
                     </div>
                 </div>
 
-                {{-- Kolom Aksi & Bukti Pembayaran --}}
                 <div class="space-y-6 lg:col-span-2">
-                    {{-- Aksi Verifikasi Pembayaran --}}
                     @if ($transaction->status === 'menunggu_verifikasi' && $pendingPayment)
                         <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-blue-200 space-y-5">
                             <div class="flex items-center justify-between">
@@ -108,7 +104,6 @@
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                                {{-- Form Terima --}}
                                 <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 flex flex-col justify-between">
                                     <div>
                                         <div class="font-semibold text-emerald-900 text-sm">Terima Pembayaran</div>
@@ -124,7 +119,6 @@
                                     </form>
                                 </div>
 
-                                {{-- Form Tolak dengan Alasan --}}
                                 <div class="p-4 rounded-lg bg-red-50 border border-red-200">
                                     <div class="font-semibold text-red-900 text-sm">Tolak Pembayaran</div>
                                     <form method="POST" action="{{ route('admin.transactions.reject', $transaction) }}" class="mt-2 space-y-2">
@@ -143,7 +137,6 @@
                         </div>
                     @endif
 
-                    {{-- Form Input Informasi Pengiriman (Kurir / Resi) --}}
                     @if (in_array($transaction->status, ['diproses', 'dikirim'], true))
                         <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-indigo-200">
                             <h3 class="font-semibold text-gray-900 mb-1">
@@ -189,7 +182,6 @@
                         </div>
                     @endif
 
-                    {{-- Aksi Pembatalan Transaksi Melewati Tenggat --}}
                     @if ($transaction->status === 'melewati_tenggat')
                         <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-orange-200 space-y-3">
                             <h3 class="font-semibold text-orange-900">Transaksi Melewati Tenggat Pembayaran</h3>
@@ -208,7 +200,6 @@
                         </div>
                     @endif
 
-                    {{-- Riwayat Bukti Pembayaran --}}
                     <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
                         <h3 class="font-semibold text-gray-900 mb-4">Riwayat Bukti Pembayaran</h3>
                         @php

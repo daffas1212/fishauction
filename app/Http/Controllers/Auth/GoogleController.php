@@ -25,16 +25,13 @@ class GoogleController extends Controller
     {
         $googleUser = Socialite::driver('google')->user();
 
-        // Check if a user with this email already exists
         $user = User::where('email', $googleUser->getEmail())->first();
 
         if ($user) {
-            // Link google_id to existing account if not already linked
             if (! $user->google_id) {
                 $user->update(['google_id' => $googleUser->getId()]);
             }
         } else {
-            // Create new user account
             $user = User::create([
                 'name'      => $googleUser->getName(),
                 'email'     => $googleUser->getEmail(),

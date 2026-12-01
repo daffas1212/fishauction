@@ -33,8 +33,6 @@ class Fish extends Model
         ];
     }
 
-    // ── Relationships ───────────────────────────────────
-
     public function auction(): HasOne
     {
         return $this->hasOne(Auction::class);

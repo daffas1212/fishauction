@@ -30,7 +30,6 @@ class AuthenticatedSessionController extends Controller
 
         $user = $request->user();
 
-        // Redirect based on role
         if ($user->isAdmin()) {
             return redirect()->intended('/admin/dashboard');
         }
