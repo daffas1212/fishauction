@@ -19,7 +19,7 @@
                 @endforeach
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 px-4 sm:px-0">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4 sm:px-0">
                 <a href="{{ route('admin.fish.index') }}" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition">
                     <div class="text-lg font-semibold text-gray-800">Kelola Ikan</div>
                     <p class="text-sm text-gray-500 mt-1">Tambah, ubah, dan hapus data ikan hias.</p>
@@ -27,6 +27,14 @@
                 <a href="{{ route('admin.auctions.index') }}" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition">
                     <div class="text-lg font-semibold text-gray-800">Kelola Lelang</div>
                     <p class="text-sm text-gray-500 mt-1">Buat sesi lelang dan pantau penawaran.</p>
+                </a>
+                <a href="{{ route('admin.transactions.index') }}" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition">
+                    <div class="text-lg font-semibold text-gray-800">Kelola Transaksi</div>
+                    <p class="text-sm text-gray-500 mt-1">Verifikasi bukti bayar, kirim resi, dan kelola tenggat.</p>
+                </a>
+                <a href="{{ route('admin.laporan.index') }}" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition">
+                    <div class="text-lg font-semibold text-gray-800">Laporan Lelang</div>
+                    <p class="text-sm text-gray-500 mt-1">Rekap transaksi selesai dan total pendapatan lelang.</p>
                 </a>
             </div>
         </div>

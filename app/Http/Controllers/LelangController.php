@@ -14,6 +14,7 @@ class LelangController extends Controller
 
         $auction->refresh()->load([
             'fish',
+            'transaction',
             'bids' => fn ($q) => $q->with('user:id,name')->orderByDesc('nominal')->orderByDesc('id'),
         ]);
 
@@ -30,7 +31,7 @@ class LelangController extends Controller
 
         $userId = $request->user()->id;
 
-        $auctions = Auction::with('fish')
+        $auctions = Auction::with(['fish', 'transaction'])
             ->whereHas('bids', fn ($q) => $q->where('user_id', $userId))
             ->withMax(['bids as bid_saya' => fn ($q) => $q->where('user_id', $userId)], 'nominal')
             ->latest('waktu_selesai')

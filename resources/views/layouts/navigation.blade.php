@@ -19,12 +19,15 @@
                         </x-nav-link>
                         <x-nav-link :href="route('admin.fish.index')" :active="request()->routeIs('admin.fish.*')">Kelola Ikan</x-nav-link>
                         <x-nav-link :href="route('admin.auctions.index')" :active="request()->routeIs('admin.auctions.*')">Kelola Lelang</x-nav-link>
+                        <x-nav-link :href="route('admin.transactions.index')" :active="request()->routeIs('admin.transactions.*')">Transaksi</x-nav-link>
+                        <x-nav-link :href="route('admin.laporan.index')" :active="request()->routeIs('admin.laporan.*')">Laporan</x-nav-link>
                     @else
                         <x-nav-link :href="route('home')" :active="request()->routeIs('home')">Katalog Lelang</x-nav-link>
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
                         </x-nav-link>
                         <x-nav-link :href="route('lelang.riwayat')" :active="request()->routeIs('lelang.riwayat')">Riwayat Lelang</x-nav-link>
+                        <x-nav-link :href="route('transaksi.index')" :active="request()->routeIs('transaksi.*')">Transaksi Saya</x-nav-link>
                     @endif
                 </div>
             </div>
@@ -90,6 +93,12 @@
                 <x-responsive-nav-link :href="route('admin.auctions.index')" :active="request()->routeIs('admin.auctions.*')">
                     Kelola Lelang
                 </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.transactions.index')" :active="request()->routeIs('admin.transactions.*')">
+                    Transaksi
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.laporan.index')" :active="request()->routeIs('admin.laporan.*')">
+                    Laporan
+                </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                     Lihat Beranda
                 </x-responsive-nav-link>
@@ -102,6 +111,9 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('lelang.riwayat')" :active="request()->routeIs('lelang.riwayat')">
                     Riwayat Lelang
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('transaksi.index')" :active="request()->routeIs('transaksi.*')">
+                    Transaksi Saya
                 </x-responsive-nav-link>
             @endif
         </div>

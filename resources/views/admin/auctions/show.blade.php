@@ -33,7 +33,14 @@
                         <div><dt class="text-gray-500">Mulai</dt><dd class="font-medium">{{ $auction->waktu_mulai->format('d/m/Y H:i') }}</dd></div>
                         <div><dt class="text-gray-500">Selesai</dt><dd class="font-medium">{{ $auction->waktu_selesai->format('d/m/Y H:i') }}</dd></div>
                         @if ($auction->pemenang)
-                            <div class="col-span-2"><dt class="text-gray-500">Pemenang</dt><dd class="font-medium">{{ $auction->pemenang->name }}</dd></div>
+                            <div class="col-span-2 flex items-center justify-between">
+                                <div><dt class="text-gray-500">Pemenang</dt><dd class="font-medium">{{ $auction->pemenang->name }}</dd></div>
+                                @if ($auction->transaction)
+                                    <a href="{{ route('admin.transactions.show', $auction->transaction) }}" class="text-xs px-3 py-1.5 rounded-md bg-indigo-50 text-indigo-700 font-medium hover:bg-indigo-100">
+                                        Kelola Transaksi #TRX-{{ $auction->transaction->id }} &rarr;
+                                    </a>
+                                @endif
+                            </div>
                         @endif
                     </dl>
                 </div>

@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('lelang:tutup-otomatis')->everyMinute();
+Schedule::command('transaksi:cek-tenggat')->everyMinute();

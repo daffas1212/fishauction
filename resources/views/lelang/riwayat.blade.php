@@ -31,7 +31,12 @@
                                 <td class="px-4 py-3">Rp {{ number_format($a->harga_tertinggi, 0, ',', '.') }}</td>
                                 <td class="px-4 py-3">{{ $a->waktu_selesai->format('d/m/Y H:i') }}</td>
                                 <td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs {{ $cls }}">{{ $a->posisi }}</span></td>
-                                <td class="px-4 py-3 text-right"><a href="{{ route('lelang.show', $a) }}" class="text-indigo-600 hover:underline">Detail</a></td>
+                                <td class="px-4 py-3 text-right whitespace-nowrap space-x-3">
+                                    @if ($a->posisi === 'Menang Lelang' && $a->transaction)
+                                        <a href="{{ route('transaksi.show', $a->transaction) }}" class="text-emerald-600 font-medium hover:underline">Transaksi</a>
+                                    @endif
+                                    <a href="{{ route('lelang.show', $a) }}" class="text-indigo-600 hover:underline">Detail</a>
+                                </td>
                             </tr>
                         @empty
                             <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">Kamu belum mengikuti lelang apa pun.</td></tr>

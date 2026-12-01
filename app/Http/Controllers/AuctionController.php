@@ -69,6 +69,7 @@ class AuctionController extends Controller
         $auction->refresh()->load([
             'fish',
             'pemenang',
+            'transaction',
             'bids' => fn ($q) => $q->with('user')->orderByDesc('nominal')->orderByDesc('id'),
         ]);
 

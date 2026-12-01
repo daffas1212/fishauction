@@ -108,6 +108,15 @@
                             @endif
                         @endauth
                     </div>
+                @elseif ($auction->status === 'selesai' && auth()->check() && auth()->id() === $auction->pemenang_id && $auction->transaction)
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
+                        <div class="font-semibold text-emerald-900">Selamat! Anda memenangkan lelang ini.</div>
+                        <p class="text-sm text-emerald-700 mt-1">Silakan lanjutkan ke halaman transaksi untuk melakukan pembayaran sebelum batas waktu.</p>
+                        <a href="{{ route('transaksi.show', $auction->transaction) }}"
+                           class="inline-block mt-3 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700">
+                            Lihat &amp; Bayar Transaksi &rarr;
+                        </a>
+                    </div>
                 @endif
 
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
