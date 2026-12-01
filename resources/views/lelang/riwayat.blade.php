@@ -1,18 +1,23 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="font-semibold text-xl text-gray-800 leading-tight">Riwayat Lelang</h2></x-slot>
+    <x-slot name="header">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Riwayat Lelang</h2>
+            <a href="{{ route('transaksi.index') }}" class="text-sm font-medium text-indigo-600 hover:underline">Transaksi Saya &rarr;</a>
+        </div>
+    </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50 text-left text-gray-600">
+    <div class="py-6 sm:py-8">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="w-full overflow-x-auto bg-white rounded-lg shadow-sm border border-gray-200">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead class="bg-gray-50 text-gray-600 border-b border-gray-200">
                         <tr>
-                            <th class="px-4 py-3">Ikan</th>
-                            <th class="px-4 py-3">Bid Saya</th>
-                            <th class="px-4 py-3">Harga Tertinggi</th>
-                            <th class="px-4 py-3">Selesai</th>
-                            <th class="px-4 py-3">Posisi</th>
-                            <th class="px-4 py-3"></th>
+                            <th class="px-4 py-3 font-medium">Ikan</th>
+                            <th class="px-4 py-3 font-medium whitespace-nowrap">Bid Saya</th>
+                            <th class="px-4 py-3 font-medium whitespace-nowrap">Harga Tertinggi</th>
+                            <th class="px-4 py-3 font-medium whitespace-nowrap">Selesai</th>
+                            <th class="px-4 py-3 font-medium whitespace-nowrap">Posisi</th>
+                            <th class="px-4 py-3 font-medium text-right whitespace-nowrap">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
@@ -25,17 +30,21 @@
                                     default => 'bg-red-100 text-red-700',
                                 };
                             @endphp
-                            <tr>
-                                <td class="px-4 py-3 font-medium">{{ $a->fish->nama }}</td>
-                                <td class="px-4 py-3">Rp {{ number_format($a->bid_saya, 0, ',', '.') }}</td>
-                                <td class="px-4 py-3">Rp {{ number_format($a->harga_tertinggi, 0, ',', '.') }}</td>
-                                <td class="px-4 py-3">{{ $a->waktu_selesai->format('d/m/Y H:i') }}</td>
-                                <td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs {{ $cls }}">{{ $a->posisi }}</span></td>
-                                <td class="px-4 py-3 text-right whitespace-nowrap space-x-3">
-                                    @if ($a->posisi === 'Menang Lelang' && $a->transaction)
-                                        <a href="{{ route('transaksi.show', $a->transaction) }}" class="text-emerald-600 font-medium hover:underline">Transaksi</a>
-                                    @endif
-                                    <a href="{{ route('lelang.show', $a) }}" class="text-indigo-600 hover:underline">Detail</a>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900">{{ $a->fish->nama }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">Rp {{ number_format($a->bid_saya, 0, ',', '.') }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">Rp {{ number_format($a->harga_tertinggi, 0, ',', '.') }}</td>
+                                <td class="px-4 py-3 text-gray-600 whitespace-nowrap">{{ $a->waktu_selesai->format('d/m/Y H:i') }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap {{ $cls }}">{{ $a->posisi }}</span>
+                                </td>
+                                <td class="px-4 py-3 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-3">
+                                        @if ($a->posisi === 'Menang Lelang' && $a->transaction)
+                                            <a href="{{ route('transaksi.show', $a->transaction) }}" class="text-emerald-600 font-medium hover:underline">Transaksi</a>
+                                        @endif
+                                        <a href="{{ route('lelang.show', $a) }}" class="text-indigo-600 hover:underline">Detail</a>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -44,7 +53,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-4">{{ $auctions->links() }}</div>
+            <div>{{ $auctions->links() }}</div>
         </div>
     </div>
 </x-app-layout>

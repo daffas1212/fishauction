@@ -6,4 +6,4 @@
         default => 'bg-red-100 text-red-700',
     };
 @endphp
-<span class="px-2 py-1 rounded-full text-xs {{ $cls }}">{{ ucfirst($status) }}</span>
+<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap {{ $cls }}">{{ ucfirst($status) }}</span>
