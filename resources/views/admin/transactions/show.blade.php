@@ -51,7 +51,7 @@
                             </div>
                             @if ($transaction->nomor_resi)
                                 <div>
-                                    <dt class="text-gray-500">Kurir / Resi</dt>
+                                    <dt class="text-gray-500">Nomor Resi</dt>
                                     <dd class="font-mono font-semibold text-gray-900">{{ $transaction->nomor_resi }}</dd>
                                 </div>
                             @endif
@@ -143,36 +143,20 @@
                                 {{ $transaction->status === 'diproses' ? 'Input Informasi Pengiriman' : 'Perbarui Informasi Pengiriman' }}
                             </h3>
                             <p class="text-xs text-gray-500 mb-4">
-                                {{ $transaction->status === 'diproses' ? 'Pembayaran telah lunas. Masukkan kurir dan nomor resi untuk mengubah status pesanan menjadi dikirim.' : 'Pesanan saat ini berstatus dikirim. Anda dapat memperbarui resi jika diperlukan.' }}
+                                {{ $transaction->status === 'diproses' ? 'Pembayaran telah lunas. Masukkan nomor resi pengiriman untuk mengubah status pesanan menjadi dikirim.' : 'Pesanan saat ini berstatus dikirim. Anda dapat memperbarui nomor resi jika diperlukan.' }}
                             </p>
 
                             <form method="POST" action="{{ route('admin.transactions.ship', $transaction) }}" class="space-y-4">
                                 @csrf
                                 @method('PATCH')
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <x-input-label for="kurir" value="Kurir / Ekspedisi" />
-                                        <input id="kurir" name="kurir" list="kurir-list" type="text" required maxlength="50"
-                                               value="{{ old('kurir', $transaction->kurir) }}"
-                                               placeholder="Contoh: JNE, J&T Express, Kurir Toko"
-                                               class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                        <datalist id="kurir-list">
-                                            @foreach ($kurirOpsi as $k)
-                                                <option value="{{ $k }}"></option>
-                                            @endforeach
-                                        </datalist>
-                                        <x-input-error :messages="$errors->get('kurir')" class="mt-1" />
-                                    </div>
-
-                                    <div>
-                                        <x-input-label for="nomor_resi" value="Nomor Resi" />
-                                        <input id="nomor_resi" name="nomor_resi" type="text" required maxlength="150"
-                                               value="{{ old('nomor_resi', $transaction->resi) }}"
-                                               placeholder="Masukkan nomor resi pengiriman"
-                                               class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                        <x-input-error :messages="$errors->get('nomor_resi')" class="mt-1" />
-                                    </div>
+                                <div>
+                                    <x-input-label for="nomor_resi" value="Nomor Resi" />
+                                    <input id="nomor_resi" name="nomor_resi" type="text" required maxlength="255"
+                                           value="{{ old('nomor_resi', $transaction->nomor_resi) }}"
+                                           placeholder="Masukkan nomor resi pengiriman"
+                                           class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                    <x-input-error :messages="$errors->get('nomor_resi')" class="mt-1" />
                                 </div>
 
                                 <button type="submit" class="px-5 py-2.5 rounded-md bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">

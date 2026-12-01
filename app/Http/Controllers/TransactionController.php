@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -68,8 +69,13 @@ class TransactionController extends Controller
 
         Transaction::markExpired();
 
+        $allowedMethods = array_map(
+            fn (array $rek) => 'Transfer '.$rek['bank'],
+            config('fishauction.rekening', [])
+        );
+
         $data = $request->validate([
-            'metode_pembayaran' => ['required', 'string', 'max:100'],
+            'metode_pembayaran' => ['required', 'string', 'max:100', Rule::in($allowedMethods)],
             'alamat_pengiriman' => ['required', 'string', 'max:1000'],
             'bukti_bayar'       => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);

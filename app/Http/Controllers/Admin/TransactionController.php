@@ -68,9 +68,7 @@ class TransactionController extends Controller
             'payments' => fn ($q) => $q->latest('id'),
         ]);
 
-        $kurirOpsi = config('fishauction.kurir_opsi', []);
-
-        return view('admin.transactions.show', compact('transaction', 'kurirOpsi'));
+        return view('admin.transactions.show', compact('transaction'));
     }
 
     public function verify(Transaction $transaction): RedirectResponse
@@ -171,8 +169,7 @@ class TransactionController extends Controller
     public function ship(Request $request, Transaction $transaction): RedirectResponse
     {
         $data = $request->validate([
-            'kurir'      => ['required', 'string', 'max:50'],
-            'nomor_resi' => ['required', 'string', 'max:150'],
+            'nomor_resi' => ['required', 'string', 'max:255'],
         ]);
 
         $errorMessage = null;
@@ -186,10 +183,8 @@ class TransactionController extends Controller
                 return;
             }
 
-            $formattedResi = trim($data['kurir']).' - '.trim($data['nomor_resi']);
-
             $locked->update([
-                'nomor_resi' => $formattedResi,
+                'nomor_resi' => trim($data['nomor_resi']),
                 'status'     => 'dikirim',
             ]);
         });

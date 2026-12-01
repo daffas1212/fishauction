@@ -75,13 +75,14 @@
                     </div>
 
                     <div class="mt-5">
-                        <div class="text-xs text-gray-500">{{ (float) $auction->harga_tertinggi > 0 ? 'Harga Tertinggi Saat Ini' : 'Harga Awal' }}</div>
+                        <div class="text-xs text-gray-500">{{ $auction->bids->isNotEmpty() ? 'Harga Tertinggi Saat Ini' : 'Harga Awal' }}</div>
                         <div class="text-3xl font-bold text-indigo-600">{{ $rp($auction->harga_sekarang) }}</div>
                     </div>
 
                     <dl class="mt-5 grid grid-cols-2 gap-4 text-sm">
                         <div><dt class="text-gray-500">Harga Awal</dt><dd class="font-medium">{{ $rp($auction->harga_awal) }}</dd></div>
                         <div><dt class="text-gray-500">Kelipatan Bid</dt><dd class="font-medium">{{ $rp($auction->kelipatan_bid) }}</dd></div>
+                        <div class="col-span-2"><dt class="text-gray-500">Minimal Bid Berikutnya</dt><dd class="font-semibold text-indigo-600">{{ $rp($minimalBid) }}</dd></div>
                         <div><dt class="text-gray-500">Waktu Mulai</dt><dd class="font-medium">{{ $auction->waktu_mulai->translatedFormat('d M Y, H:i') }}</dd></div>
                         <div><dt class="text-gray-500">Waktu Selesai</dt><dd class="font-medium">{{ $auction->waktu_selesai->translatedFormat('d M Y, H:i') }}</dd></div>
                     </dl>

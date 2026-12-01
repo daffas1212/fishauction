@@ -18,7 +18,8 @@ class LelangController extends Controller
             'bids' => fn ($q) => $q->with('user:id,name')->orderByDesc('nominal')->orderByDesc('id'),
         ]);
 
-        $minimalBid = (float) $auction->harga_tertinggi > 0
+        $hasBid = $auction->bids->isNotEmpty();
+        $minimalBid = $hasBid
             ? (float) $auction->harga_tertinggi + (float) $auction->kelipatan_bid
             : (float) $auction->harga_awal;
 

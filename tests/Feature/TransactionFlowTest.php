@@ -127,7 +127,7 @@ class TransactionFlowTest extends TestCase
         $file2 = UploadedFile::fake()->image('bukti2.webp', 500, 500)->size(600);
         $this->actingAs($buyer)
             ->post(route('transaksi.bayar', $transaction), [
-                'metode_pembayaran' => 'Transfer Bank BRI',
+                'metode_pembayaran' => 'Transfer Bank Mandiri',
                 'alamat_pengiriman' => 'Jl. Merdeka No. 10, Bandung',
                 'bukti_bayar'       => $file2,
             ])
@@ -153,14 +153,13 @@ class TransactionFlowTest extends TestCase
 
         $this->actingAs($admin)
             ->patch(route('admin.transactions.ship', $transaction), [
-                'kurir'      => 'JNE',
-                'nomor_resi' => 'JNE123456789',
+                'nomor_resi' => 'RESI123456789',
             ])
             ->assertRedirect(route('admin.transactions.show', $transaction));
 
         $transaction->refresh();
         $this->assertSame('dikirim', $transaction->status);
-        $this->assertSame('JNE - JNE123456789', $transaction->nomor_resi);
+        $this->assertSame('RESI123456789', $transaction->nomor_resi);
 
         $this->actingAs($buyer)
             ->patch(route('transaksi.terima', $transaction))

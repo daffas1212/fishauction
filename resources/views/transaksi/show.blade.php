@@ -81,7 +81,7 @@
                         <div class="text-sm text-purple-900">
                             <div class="font-semibold">Pesanan Anda sedang dikirim!</div>
                             <div class="mt-1">
-                                Informasi Pengiriman: <span class="font-mono font-semibold">{{ $transaction->nomor_resi }}</span>
+                                Nomor Resi: <span class="font-mono font-semibold">{{ $transaction->nomor_resi }}</span>
                             </div>
                             <p class="text-xs text-purple-700 mt-1">Klik tombol di samping apabila ikan sudah Anda terima dengan baik.</p>
                         </div>
@@ -138,7 +138,7 @@
                             </div>
                             @if ($transaction->nomor_resi)
                                 <div>
-                                    <dt class="text-gray-500">Kurir / Nomor Resi</dt>
+                                    <dt class="text-gray-500">Nomor Resi</dt>
                                     <dd class="font-mono font-semibold text-gray-900">{{ $transaction->nomor_resi }}</dd>
                                 </div>
                             @endif
@@ -148,11 +148,11 @@
 
                 <div class="space-y-6 lg:col-span-2">
                     <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
-                        <h3 class="font-semibold text-gray-900 mb-3">Informasi Rekening Pembayaran</h3>
+                        <h3 class="font-semibold text-gray-900 mb-3">Rekening Transfer Manual</h3>
                         <p class="text-sm text-gray-600 mb-4">
-                            Silakan transfer tepat sebesar <span class="font-semibold text-gray-900">{{ $rp($transaction->total) }}</span> ke salah satu rekening resmi FishAuction di bawah ini:
+                            Silakan transfer manual sebesar <span class="font-semibold text-gray-900">{{ $rp($transaction->total) }}</span> ke salah satu rekening toko di bawah ini, lalu unggah bukti transfer Anda:
                         </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             @foreach ($rekening as $rek)
                                 <div class="p-3.5 rounded-lg border border-gray-200 bg-gray-50">
                                     <div class="text-xs font-semibold uppercase tracking-wide text-indigo-600">{{ $rek['bank'] }}</div>
@@ -165,15 +165,15 @@
 
                     @if ($transaction->status === 'menunggu_bayar' && ! $isExpired)
                         <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-gray-100">
-                            <h3 class="font-semibold text-gray-900 mb-4">Unggah Bukti Pembayaran</h3>
+                            <h3 class="font-semibold text-gray-900 mb-4">Unggah Bukti Transfer</h3>
                             <form method="POST" action="{{ route('transaksi.bayar', $transaction) }}" enctype="multipart/form-data" class="space-y-4">
                                 @csrf
 
                                 <div>
-                                    <x-input-label for="metode_pembayaran" value="Rekening / Metode Transfer" />
+                                    <x-input-label for="metode_pembayaran" value="Rekening Tujuan Transfer" />
                                     <select id="metode_pembayaran" name="metode_pembayaran" required
                                             class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
-                                        <option value="">-- Pilih Metode Pembayaran --</option>
+                                        <option value="">-- Pilih Rekening Transfer --</option>
                                         @foreach ($rekening as $rek)
                                             @php $opt = 'Transfer ' . $rek['bank']; @endphp
                                             <option value="{{ $opt }}" @selected(old('metode_pembayaran') === $opt)>

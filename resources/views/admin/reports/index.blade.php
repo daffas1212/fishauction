@@ -1,12 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Laporan Lelang & Transaksi</h2>
-            <button type="button" onclick="window.print()"
-                    class="print:hidden px-4 py-2 bg-gray-800 text-white text-sm rounded-md hover:bg-gray-700">
-                Cetak Laporan
-            </button>
-        </div>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Laporan Lelang & Transaksi</h2>
     </x-slot>
 
     @php
@@ -15,7 +9,7 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white shadow-sm sm:rounded-lg p-5 border border-gray-100 print:hidden">
+            <div class="bg-white shadow-sm sm:rounded-lg p-5 border border-gray-100">
                 <form method="GET" action="{{ route('admin.laporan.index') }}" class="flex flex-col sm:flex-row sm:items-end gap-4">
                     <div>
                         <x-input-label for="tanggal_mulai" value="Tanggal Mulai" />
@@ -122,7 +116,7 @@
                             <th class="px-4 py-3">Ikan</th>
                             <th class="px-4 py-3">Pemenang</th>
                             <th class="px-4 py-3">Metode Bayar</th>
-                            <th class="px-4 py-3">Kurir / Resi</th>
+                            <th class="px-4 py-3">Nomor Resi</th>
                             <th class="px-4 py-3 text-right">Nominal</th>
                         </tr>
                     </thead>
@@ -164,7 +158,7 @@
                 </table>
             </div>
 
-            <div class="px-4 sm:px-0 print:hidden">{{ $transactions->links() }}</div>
+            <div class="px-4 sm:px-0">{{ $transactions->links() }}</div>
         </div>
     </div>
 </x-app-layout>

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class Transaction extends Model
 {
@@ -98,26 +97,6 @@ class Transaction extends Model
             'batal'               => 'bg-red-100 text-red-700',
             default               => 'bg-gray-100 text-gray-700',
         };
-    }
-
-    public function getKurirAttribute(): ?string
-    {
-        if (! $this->nomor_resi || ! Str::contains($this->nomor_resi, ' - ')) {
-            return null;
-        }
-
-        return Str::before($this->nomor_resi, ' - ');
-    }
-
-    public function getResiAttribute(): ?string
-    {
-        if (! $this->nomor_resi) {
-            return null;
-        }
-
-        return Str::contains($this->nomor_resi, ' - ')
-            ? Str::after($this->nomor_resi, ' - ')
-            : $this->nomor_resi;
     }
 
     public function auction(): BelongsTo

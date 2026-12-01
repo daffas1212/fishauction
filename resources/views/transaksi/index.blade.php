@@ -37,7 +37,7 @@
                             <th class="px-4 py-3">Total Menang</th>
                             <th class="px-4 py-3">Batas Bayar</th>
                             <th class="px-4 py-3">Status</th>
-                            <th class="px-4 py-3">Kurir / Resi</th>
+                            <th class="px-4 py-3">Nomor Resi</th>
                             <th class="px-4 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
