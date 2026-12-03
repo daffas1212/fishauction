@@ -30,11 +30,31 @@ class AuthenticatedSessionController extends Controller
 
         $user = $request->user();
 
-        if ($user->isAdmin()) {
-            return redirect()->intended('/admin/dashboard');
+        $default = $user->isAdmin()
+            ? route('admin.dashboard', absolute: false)
+            : route('home', absolute: false);
+
+        // Hanya ikuti URL "intended" jika halaman tersebut memang boleh diakses role ini,
+        // agar tidak berakhir di halaman 403 (mis. admin ke halaman user atau sebaliknya).
+        $intended = $request->session()->pull('url.intended');
+
+        if ($intended && $this->isAllowedFor($user->isAdmin(), $intended)) {
+            return redirect()->to($intended);
         }
 
-        return redirect()->intended('/');
+        return redirect()->to($default);
+    }
+
+    private function isAllowedFor(bool $isAdmin, string $url): bool
+    {
+        $path = '/'.ltrim((string) parse_url($url, PHP_URL_PATH), '/');
+        $isAdminPath = $path === '/admin' || str_starts_with($path, '/admin/');
+
+        if ($isAdmin) {
+            return $isAdminPath;
+        }
+
+        return ! $isAdminPath && $path !== '/dashboard';
     }
 
     /**

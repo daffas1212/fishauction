@@ -2,7 +2,6 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Riwayat Lelang</h2>
-            <a href="{{ route('transaksi.index') }}" class="text-sm font-medium text-indigo-600 hover:underline">Transaksi Saya &rarr;</a>
         </div>
     </x-slot>
 

@@ -7,15 +7,11 @@
 
         <title>{{ config('app.name', 'FishAuction') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
-
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-gray-50 text-gray-800 overflow-x-hidden">
-        <div class="min-h-screen flex flex-col overflow-x-hidden">
+    <body class="font-sans antialiased bg-gray-50 text-gray-800 overflow-x-clip">
+        <div class="min-h-screen flex flex-col overflow-x-clip">
             @include('layouts.navigation')
 
             <!-- Page Heading -->

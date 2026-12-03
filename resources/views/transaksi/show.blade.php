@@ -110,7 +110,7 @@
                         @if ($fish->foto)
                             <img src="{{ asset('storage/'.$fish->foto) }}" alt="{{ $fish->nama }}" class="w-full h-52 object-cover">
                         @else
-                            <div class="w-full h-52 bg-gray-100 flex items-center justify-center text-6xl">🐠</div>
+                            <div class="w-full h-52 bg-gray-100 flex items-center justify-center text-xs font-medium uppercase tracking-widest text-gray-400">Tanpa Foto</div>
                         @endif
                         <div class="p-5">
                             <div class="text-xs text-gray-500">Lelang #{{ $transaction->auction->id }}</div>

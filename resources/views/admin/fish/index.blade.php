@@ -29,7 +29,7 @@
                                     @if ($item->foto)
                                         <img src="{{ asset('storage/'.$item->foto) }}" class="h-12 w-12 object-cover rounded-lg border border-gray-200" alt="{{ $item->nama }}">
                                     @else
-                                        <div class="h-12 w-12 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center text-lg">🐠</div>
+                                        <div class="h-12 w-12 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center text-[10px] font-medium uppercase text-gray-400">N/A</div>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 font-medium text-gray-900">{{ $item->nama }}</td>
@@ -51,7 +51,7 @@
                                                 <button type="submit" class="text-red-600 font-medium hover:underline">Hapus</button>
                                             </form>
                                         @else
-                                            <span class="text-gray-400" title="Terkunci">🔒</span>
+                                            <span class="text-xs font-medium text-gray-400">Terkunci</span>
                                         @endif
                                     </div>
                                 </td>

@@ -32,7 +32,15 @@ class BidController extends Controller
                 throw ValidationException::withMessages(['nominal' => 'Lelang sudah tidak aktif.']);
             }
 
-            $hasBid = $locked->bids()->exists();
+            $lastBid = $locked->bids()->latest('id')->first();
+
+            if ($lastBid && (int) $lastBid->user_id === (int) $user->id) {
+                throw ValidationException::withMessages([
+                    'nominal' => 'Anda tidak dapat memasang penawaran berturut-turut. Tunggu penawaran dari user lain.',
+                ]);
+            }
+
+            $hasBid = $lastBid !== null;
             $minimal = $hasBid
                 ? (float) $locked->harga_tertinggi + (float) $locked->kelipatan_bid
                 : (float) $locked->harga_awal;

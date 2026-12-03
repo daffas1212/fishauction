@@ -11,9 +11,6 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     */
     public function edit(Request $request): View
     {
         return view('profile.edit', [
@@ -21,25 +18,25 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Update the user's profile information.
-     */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $validated = $request->validated();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
-        }
+        $allowed = collect($validated)->only(['name', 'no_telepon', 'alamat'])->all();
 
-        $request->user()->save();
+        $user->fill($allowed);
+        $user->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        $status = match ($request->input('section')) {
+            'name' => 'name-updated',
+            'location' => 'location-updated',
+            default => 'profile-updated',
+        };
+
+        return Redirect::route('profile.edit')->with('status', $status);
     }
 
-    /**
-     * Delete the user's account.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [

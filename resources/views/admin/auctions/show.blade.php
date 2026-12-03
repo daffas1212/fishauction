@@ -12,7 +12,7 @@
                 @if ($auction->fish->foto)
                     <img src="{{ asset('storage/'.$auction->fish->foto) }}" class="w-full h-56 object-cover" alt="{{ $auction->fish->nama }}">
                 @else
-                    <div class="w-full h-56 bg-gray-100 flex items-center justify-center text-6xl">🐠</div>
+                    <div class="w-full h-56 bg-gray-100 flex items-center justify-center text-xs font-medium uppercase tracking-widest text-gray-400">Tanpa Foto</div>
                 @endif
                 <div class="p-5">
                     <h3 class="font-semibold text-lg text-gray-900">{{ $auction->fish->nama }}</h3>

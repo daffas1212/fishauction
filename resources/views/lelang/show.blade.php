@@ -4,31 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $auction->fish->nama }} - {{ config('app.name', 'FishAuction') }}</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-gray-50 text-gray-800 overflow-x-hidden">
-    <div class="min-h-screen flex flex-col overflow-x-hidden">
-        @auth
-            @include('layouts.navigation')
-        @else
-            <nav class="bg-white border-b border-gray-200 sticky top-0 z-20">
-                <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex justify-between items-center h-16 gap-4">
-                        <div class="shrink-0 flex items-center">
-                            <a href="{{ route('home') }}" class="inline-flex items-center">
-                                <x-application-logo />
-                            </a>
-                        </div>
-                        <div class="flex items-center gap-2 text-sm shrink-0">
-                            <a href="{{ route('login') }}" class="px-3 py-2 rounded-lg text-gray-700 hover:text-indigo-600 hover:bg-gray-100 font-medium whitespace-nowrap">Login</a>
-                            <a href="{{ route('register') }}" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 font-medium whitespace-nowrap">Register</a>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        @endauth
+<body class="font-sans antialiased bg-gray-50 text-gray-800 overflow-x-clip">
+    <div class="min-h-screen flex flex-col overflow-x-clip">
+        @include('layouts.navigation')
 
         @php
             $fish = $auction->fish;
@@ -58,7 +38,7 @@
                         @if ($fish->foto)
                             <img src="{{ asset('storage/'.$fish->foto) }}" alt="{{ $fish->nama }}" class="w-full h-64 sm:h-80 lg:h-96 object-cover">
                         @else
-                            <div class="w-full h-64 sm:h-80 lg:h-96 bg-gray-100 flex items-center justify-center text-7xl">🐠</div>
+                            <div class="w-full h-64 sm:h-80 lg:h-96 bg-gray-100 flex items-center justify-center text-xs font-medium uppercase tracking-widest text-gray-400">Tanpa Foto</div>
                         @endif
                         <div class="p-5 sm:p-6">
                             <h1 class="text-xl sm:text-2xl font-bold text-gray-900">{{ $fish->nama }}</h1>

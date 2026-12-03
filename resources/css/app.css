@@ -1,3 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#nav-pill-indicator {
+    will-change: transform, width;
+}
+
+#nav-pill-indicator.is-animated {
+    transition: transform 0.35s ease-out, width 0.35s ease-out;
+}
+
+.nav-pill-item {
+    color: #1e293b;
+}
+
+.nav-pill-item:hover {
+    color: #000000;
+}
+
+.nav-pill-item.is-active {
+    color: #ffffff;
+}
