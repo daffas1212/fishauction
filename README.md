@@ -1,8 +1,7 @@
 # FishAuction
 
 FishAuction adalah aplikasi berbasis web yang dirancang sebagai platform pelelangan ikan hias
-
-Aplikasi ini menerapkan mekanisme lelang terbuka naik  untuk menghubungkan penyelenggara lelang (Admin) dengan para penghobi maupun kolektor (Pembeli). Melalui FishAuction, seluruh proses lelang, mulai dari katalog ikan, pengajuan penawaran harga (bidding), penetapan pemenang otomatis, hingga konfirmasi pembayaran dan pengiriman.
+FishAuction menerapkan mekanisme lelang terbuka naik  untuk menghubungkan penyelenggara lelang (Admin) dengan para penghobi maupun kolektor (Pembeli). Melalui FishAuction, seluruh proses lelang, mulai dari katalog ikan, pengajuan penawaran harga (bidding), penetapan pemenang otomatis, hingga konfirmasi pembayaran dan pengiriman.
 
 # Fitur 
 
