@@ -89,18 +89,4 @@
     </div>
 @endsection
 
-@push('scripts')
-    <script>
-        document.querySelectorAll('.js-countdown').forEach(function (el) {
-            var target = new Date(el.dataset.target).getTime();
-            function tick() {
-                var s = Math.floor((target - Date.now()) / 1000);
-                if (s <= 0) { el.textContent = 'segera berakhir'; return; }
-                var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-                el.textContent = (d ? d + 'h ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-            }
-            tick();
-            setInterval(tick, 1000);
-        });
-    </script>
-@endpush
+

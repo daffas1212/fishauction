@@ -220,6 +220,41 @@ Alpine.data('fishPillNav', ({ initialIndex = -1, role = 'guest', isHome = false 
     },
 }));
 
+
+function initCountdowns() {
+    document.querySelectorAll('.js-countdown').forEach((el) => {
+        const target = new Date(el.dataset.target).getTime();
+        const pad = (n) => String(n).padStart(2, '0');
+
+        const tick = () => {
+            const s = Math.floor((target - Date.now()) / 1000);
+
+            if (s <= 0) {
+                if (el.dataset.onEnd === 'reload') {
+                    window.location.reload();
+                } else {
+                    el.textContent = 'segera berakhir';
+                }
+                return false;
+            }
+
+            const d = Math.floor(s / 86400);
+            const h = Math.floor((s % 86400) / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            el.textContent = (d ? d + 'h ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60);
+
+            return true;
+        };
+
+        if (!tick()) return;
+        const timer = setInterval(() => {
+            if (!tick()) clearInterval(timer);
+        }, 1000);
+    });
+}
+
 window.Alpine = Alpine;
 
 Alpine.start();
+
+document.addEventListener('DOMContentLoaded', initCountdowns);

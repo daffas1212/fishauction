@@ -50,8 +50,8 @@
                         @if (in_array($auction->status, ['aktif', 'terjadwal']))
                             <span class="text-sm text-[#174A7C]">
                                 {{ $isActive ? 'Berakhir dalam' : 'Mulai dalam' }}
-                                <span id="countdown" class="font-semibold text-[#174A7C] whitespace-nowrap"
-                                      data-target="{{ ($isActive ? $auction->waktu_selesai : $auction->waktu_mulai)->toIso8601String() }}"></span>
+                                <span id="countdown" class="font-semibold text-[#174A7C] whitespace-nowrap js-countdown" data-on-end="reload"
+                                  data-target="{{ ($isActive ? $auction->waktu_selesai : $auction->waktu_mulai)->toIso8601String() }}"></span>
                             </span>
                         @endif
                     </div>
@@ -155,19 +155,3 @@
     </div>
 @endsection
 
-@push('scripts')
-    <script>
-        const el = document.getElementById('countdown');
-        if (el) {
-            const target = new Date(el.dataset.target).getTime();
-            const tick = () => {
-                const s = Math.floor((target - Date.now()) / 1000);
-                if (s <= 0) { location.reload(); return; }
-                const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-                el.textContent = (d ? d + 'h ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-            };
-            tick();
-            setInterval(tick, 1000);
-        }
-    </script>
-@endpush

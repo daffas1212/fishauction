@@ -36,8 +36,8 @@
                             @if ($transaction->status === 'menunggu_bayar' && ! $isExpired)
                                 <span class="text-sm text-[#174A7C]">
                                     Sisa waktu bayar:
-                                    <span id="payment-countdown" class="font-semibold text-amber-700 whitespace-nowrap"
-                                          data-target="{{ $transaction->batas_waktu_bayar->toIso8601String() }}"></span>
+                                    <span id="payment-countdown" class="font-semibold text-amber-700 whitespace-nowrap js-countdown" data-on-end="reload"
+                                      data-target="{{ $transaction->batas_waktu_bayar->toIso8601String() }}"></span>
                                 </span>
                             @endif
                         </div>
@@ -278,21 +278,4 @@
     </div>
 @endsection
 
-@if ($transaction->status === 'menunggu_bayar' && ! $isExpired)
-    @push('scripts')
-        <script>
-            const el = document.getElementById('payment-countdown');
-            if (el) {
-                const target = new Date(el.dataset.target).getTime();
-                const tick = () => {
-                    const s = Math.floor((target - Date.now()) / 1000);
-                    if (s <= 0) { location.reload(); return; }
-                    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-                    el.textContent = (d ? d + 'h ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-                };
-                tick();
-                setInterval(tick, 1000);
-            }
-        </script>
-    @endpush
-@endif
+
