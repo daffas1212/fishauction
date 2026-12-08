@@ -27,7 +27,7 @@ Aplikasi ini menerapkan mekanisme lelang terbuka naik  untuk menghubungkan penye
 
 - Pembayaran & Konfirmasi Pesanan: Mengunggah bukti pembayaran setelah memenangkan lelang, melihat nomor resi pengiriman, dan mengonfirmasi apabila ikan telah diterima.
 
-### Alur FishAuction:
+# Alur 
 
 - Admin menginput data ikan hias dan membuat jadwal lelang beserta ketentuan harga awal, kelipatan penawaran, dan durasi lelang.
 
