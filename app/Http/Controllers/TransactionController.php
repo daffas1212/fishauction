@@ -17,8 +17,8 @@ class TransactionController extends Controller
 {
     public function index(Request $request): View
     {
-        Auction::closeExpired();
-        Transaction::markExpired();
+        $this->tutupLelangOtomatis();
+        $this->cekTransaksiTenggat();
 
         $status = $request->query('status');
         $allowedStatuses = [
@@ -44,14 +44,14 @@ class TransactionController extends Controller
 
         $transactions = $query->paginate(10)->withQueryString();
 
-        return view('transaksi.index', compact('transactions', 'status'));
+        return view('user.transaksi', compact('transactions', 'status'));
     }
 
     public function show(Request $request, Transaction $transaction): View
     {
         abort_unless($transaction->user_id === $request->user()->id, 403);
 
-        Transaction::markExpired();
+        $this->cekTransaksiTenggat();
 
         $transaction->refresh()->load([
             'auction.fish',
@@ -60,14 +60,14 @@ class TransactionController extends Controller
 
         $rekening = config('fishauction.rekening', []);
 
-        return view('transaksi.show', compact('transaction', 'rekening'));
+        return view('user.transaksi-detail', compact('transaction', 'rekening'));
     }
 
     public function uploadBukti(Request $request, Transaction $transaction): RedirectResponse
     {
         abort_unless($transaction->user_id === $request->user()->id, 403);
 
-        Transaction::markExpired();
+        $this->cekTransaksiTenggat();
 
         $allowedMethods = array_map(
             fn (array $rek) => 'Transfer '.$rek['bank'],
@@ -77,7 +77,7 @@ class TransactionController extends Controller
         $data = $request->validate([
             'metode_pembayaran' => ['required', 'string', 'max:100', Rule::in($allowedMethods)],
             'alamat_pengiriman' => ['required', 'string', 'max:1000'],
-            'bukti_bayar'       => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'bukti_bayar' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $errorMessage = null;
@@ -110,22 +110,22 @@ class TransactionController extends Controller
             if ($emptyPending) {
                 $emptyPending->update([
                     'metode_pembayaran' => $data['metode_pembayaran'],
-                    'bukti_bayar'       => $storedPath,
-                    'status'            => 'pending',
-                    'dibayar_pada'      => now(),
+                    'bukti_bayar' => $storedPath,
+                    'status' => 'pending',
+                    'dibayar_pada' => now(),
                 ]);
             } else {
                 $locked->payments()->create([
                     'metode_pembayaran' => $data['metode_pembayaran'],
-                    'bukti_bayar'       => $storedPath,
-                    'status'            => 'pending',
-                    'dibayar_pada'      => now(),
+                    'bukti_bayar' => $storedPath,
+                    'status' => 'pending',
+                    'dibayar_pada' => now(),
                 ]);
             }
 
             $locked->update([
                 'alamat_pengiriman' => $data['alamat_pengiriman'],
-                'status'            => 'menunggu_verifikasi',
+                'status' => 'menunggu_verifikasi',
             ]);
         });
 
@@ -172,5 +172,16 @@ class TransactionController extends Controller
         abort_unless($payment->bukti_bayar && Storage::disk('local')->exists($payment->bukti_bayar), 404);
 
         return Storage::disk('local')->response($payment->bukti_bayar);
+    }
+
+    private function tutupLelangOtomatis(): void
+    {
+        Auction::syncStatuses();
+        Auction::closeExpired();
+    }
+
+    private function cekTransaksiTenggat(): void
+    {
+        Transaction::markExpired();
     }
 }

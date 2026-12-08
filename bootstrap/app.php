@@ -17,7 +17,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
         ]);
 
-        // User yang sudah login dan membuka /login atau /register diarahkan sesuai role.
         $middleware->redirectUsersTo(
             fn (Request $request) => $request->user()?->isAdmin() ? route('admin.dashboard') : route('home')
         );

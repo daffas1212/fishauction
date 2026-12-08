@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\DB;
 
 class Auction extends Model
 {
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'fish_id',
         'harga_awal',
@@ -27,27 +22,19 @@ class Auction extends Model
         'pemenang_id',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
-            'harga_awal'      => 'decimal:2',
-            'kelipatan_bid'   => 'decimal:2',
+            'harga_awal' => 'decimal:2',
+            'kelipatan_bid' => 'decimal:2',
             'harga_tertinggi' => 'decimal:2',
-            'waktu_mulai'     => 'datetime',
-            'waktu_selesai'   => 'datetime',
+            'waktu_mulai' => 'datetime',
+            'waktu_selesai' => 'datetime',
             'batas_bayar_jam' => 'integer',
-            'status'          => 'string',
+            'status' => 'string',
         ];
     }
 
-    /**
-     * Sinkronkan lelang terjadwal yang sudah waktunya mulai menjadi aktif.
-     */
     public static function syncStatuses(): void
     {
         static::where('status', 'terjadwal')
@@ -87,26 +74,23 @@ class Auction extends Model
         }
 
         $this->update([
-            'status'          => 'selesai',
-            'pemenang_id'     => $topBid->user_id,
+            'status' => 'selesai',
+            'pemenang_id' => $topBid->user_id,
             'harga_tertinggi' => $topBid->nominal,
         ]);
 
         $transaction = Transaction::create([
-            'auction_id'        => $this->id,
-            'user_id'           => $topBid->user_id,
-            'total'             => $topBid->nominal,
+            'auction_id' => $this->id,
+            'user_id' => $topBid->user_id,
+            'total' => $topBid->nominal,
             'batas_waktu_bayar' => now()->addHours($this->batas_bayar_jam),
-            'status'            => 'menunggu_bayar',
+            'status' => 'menunggu_bayar',
         ]);
 
         $transaction->payments()->create(['status' => 'pending']);
         $this->fish()->update(['status' => 'terjual']);
     }
 
-    /**
-     * Harga yang ditampilkan: harga tertinggi jika sudah ada bid, selain itu harga awal.
-     */
     public function getHargaSekarangAttribute()
     {
         return (float) $this->harga_tertinggi > 0 ? $this->harga_tertinggi : $this->harga_awal;

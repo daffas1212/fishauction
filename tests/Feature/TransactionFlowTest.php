@@ -203,7 +203,9 @@ class TransactionFlowTest extends TestCase
             'batas_waktu_bayar' => now()->subMinutes(10),
         ]);
 
-        $this->artisan('transaksi:cek-tenggat')->assertSuccessful();
+        $this->actingAs($admin)
+            ->get(route('admin.transactions.index'))
+            ->assertOk();
 
         $transaction->refresh();
         $this->assertSame('melewati_tenggat', $transaction->status);
