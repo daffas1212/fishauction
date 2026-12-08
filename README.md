@@ -1,10 +1,12 @@
-FishAuction
+# FishAuction
 
 FishAuction adalah aplikasi berbasis web yang dirancang sebagai platform pelelangan ikan hias
 
 Aplikasi ini menerapkan mekanisme lelang terbuka naik  untuk menghubungkan penyelenggara lelang (Admin) dengan para penghobi maupun kolektor (Pembeli). Melalui FishAuction, seluruh proses lelang, mulai dari katalog ikan, pengajuan penawaran harga (bidding), penetapan pemenang otomatis, hingga konfirmasi pembayaran dan pengiriman.
 
-Fitur admin: 
+# Fitur 
+
+### admin: 
 - Manajemen Katalog Ikan: Mengelola data ikan hias yang akan dilelang.
 - Pengelolaan Sesi Lelang: Membuka lelang baru dengan mengatur harga awal (open bid), kelipatan penawaran, jadwal mulai dan selesai, serta batas waktu pembayaran.
 
@@ -14,7 +16,7 @@ Fitur admin:
 
 - Laporan Transaksi: Melihat riwayat aktivitas lelang.
 
-Fitur pembeli:
+### Pembeli:
 - Akun Peserta Lelang: Melakukan pendaftaran akun dan masuk ke dalam sistem untuk mengikuti lelang.
 
 - Katalog Lelang: Melihat daftar ikan hias yang sedang dilelang beserta detail spesifikasi, harga tertinggi saat ini, kelipatan bid, dan sisa waktu lelang.
@@ -25,7 +27,7 @@ Fitur pembeli:
 
 - Pembayaran & Konfirmasi Pesanan: Mengunggah bukti pembayaran setelah memenangkan lelang, melihat nomor resi pengiriman, dan mengonfirmasi apabila ikan telah diterima.
 
-Alur FishAuction:
+### Alur FishAuction:
 
 - Admin menginput data ikan hias dan membuat jadwal lelang beserta ketentuan harga awal, kelipatan penawaran, dan durasi lelang.
 
