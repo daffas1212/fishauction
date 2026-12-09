@@ -2,353 +2,23 @@
 
 @section('title', 'Masuk — ' . config('app.name', 'FishAuction'))
 
-@push('styles')
-    <style>
-        @keyframes waterRise {
-            0% {
-                transform: translate3d(0, 38%, 0);
-                opacity: 0;
-            }
-            100% {
-                transform: translate3d(0, 0, 0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes waveDrift {
-            0% {
-                transform: translate3d(0, 0, 0);
-            }
-            100% {
-                transform: translate3d(-50%, 0, 0);
-            }
-        }
-
-        @keyframes waveDriftReverse {
-            0% {
-                transform: translate3d(-50%, 0, 0);
-            }
-            100% {
-                transform: translate3d(0, 0, 0);
-            }
-        }
-
-        @keyframes fishSwim {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) rotate(-6deg);
-            }
-            50% {
-                transform: translate3d(5px, -8px, 0) rotate(-4deg);
-            }
-        }
-
-        @keyframes tailSway {
-            0%, 100% {
-                transform: rotate(0deg) scaleX(1);
-            }
-            50% {
-                transform: rotate(3.8deg) scaleX(0.96);
-            }
-        }
-
-        @keyframes finFlutter {
-            0%, 100% {
-                transform: rotate(0deg);
-            }
-            50% {
-                transform: rotate(-5.5deg);
-            }
-        }
-
-        @keyframes rippleGlide {
-            0%, 100% {
-                transform: translate3d(0, 0, 0);
-                opacity: 0.28;
-            }
-            50% {
-                transform: translate3d(-14px, 2px, 0);
-                opacity: 0.5;
-            }
-        }
-
-        @keyframes bubbleRise {
-            0% {
-                transform: translate3d(0, 14px, 0) scale(0.85);
-                opacity: 0;
-            }
-            25% {
-                opacity: 0.45;
-            }
-            80% {
-                opacity: 0.35;
-            }
-            100% {
-                transform: translate3d(-5px, -38px, 0) scale(1.05);
-                opacity: 0;
-            }
-        }
-
-        .fa-water-rise {
-            animation: waterRise 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .fa-wave-back {
-            animation: waveDrift 18s linear infinite;
-        }
-
-        .fa-wave-front {
-            animation: waveDriftReverse 13s linear infinite;
-        }
-
-        .fa-fish-swim {
-            animation: fishSwim 6.5s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        .fa-tail-sway {
-            transform-box: fill-box;
-            transform-origin: 96% 50%;
-            animation: tailSway 3.4s ease-in-out infinite;
-        }
-
-        .fa-fin-flutter {
-            transform-box: fill-box;
-            transform-origin: 85% 15%;
-            animation: finFlutter 3.4s ease-in-out infinite;
-        }
-
-        .fa-ripple-1 {
-            animation: rippleGlide 7.5s ease-in-out infinite;
-        }
-
-        .fa-ripple-2 {
-            animation: rippleGlide 9.5s ease-in-out -3s infinite;
-        }
-
-        .fa-bubble-1 {
-            animation: bubbleRise 6.2s ease-in-out infinite;
-        }
-
-        .fa-bubble-2 {
-            animation: bubbleRise 7.8s ease-in-out -2.4s infinite;
-        }
-
-        .fa-bubble-3 {
-            animation: bubbleRise 5.4s ease-in-out -4.1s infinite;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .fa-water-rise,
-            .fa-wave-back,
-            .fa-wave-front,
-            .fa-fish-swim,
-            .fa-tail-sway,
-            .fa-fin-flutter,
-            .fa-ripple-1,
-            .fa-ripple-2,
-            .fa-bubble-1,
-            .fa-bubble-2,
-            .fa-bubble-3 {
-                animation: none !important;
-            }
-        }
-    </style>
-@endpush
-
 @section('content')
     <div class="min-h-[100dvh] w-full overflow-x-hidden bg-[#E6F0FA] flex items-center justify-center p-0 md:p-6">
         <div class="w-full max-w-5xl bg-white md:rounded-3xl md:border md:border-slate-200/90 md:shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[100dvh] md:min-h-[580px]">
-            <section aria-label="FishAuction Visual" class="order-first md:order-last md:col-span-5 min-w-0 relative overflow-hidden bg-[#0B2545] flex flex-col justify-between min-h-[260px] sm:min-h-[290px] md:min-h-full select-none">
-                <div class="relative z-20 px-6 pt-7 pb-4 md:px-9 md:pt-10">
-                    <a href="{{ route('home') }}" class="inline-block group focus:outline-none">
-                        <span class="block text-xl sm:text-2xl font-bold tracking-tight text-white">
-                            FishAuction
-                        </span>
-                        <span class="block text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase text-white/75 mt-1">
-                            Curated Aquatic Auction
-                        </span>
-                    </a>
-                    <div class="w-8 h-[2px] bg-white/25 mt-4 rounded-full"></div>
-                </div>
-
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[76%] md:h-[74%] fa-water-rise overflow-hidden" aria-hidden="true">
-                    <div class="absolute inset-x-0 top-0 bottom-0 overflow-hidden">
-                        <div class="fa-wave-back flex w-[200%] h-full">
-                            <svg class="w-1/2 h-full block shrink-0" viewBox="0 0 720 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                                <path fill="#133863" d="M0,56 C120,24 240,86 360,56 C480,24 600,86 720,56 L720,420 L0,420 Z" />
-                            </svg>
-                            <svg class="w-1/2 h-full block shrink-0" viewBox="0 0 720 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                                <path fill="#133863" d="M0,56 C120,24 240,86 360,56 C480,24 600,86 720,56 L720,420 L0,420 Z" />
-                            </svg>
-                        </div>
-                    </div>
-
-                    <svg class="absolute inset-0 w-full h-full z-[4]" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                        <g class="fa-ripple-1" fill="none" stroke="#3A71AC" stroke-width="1" stroke-linecap="round">
-                            <path d="M40 128 Q105 120 168 128" opacity="0.35" />
-                            <path d="M235 98 Q295 92 355 98" opacity="0.28" />
-                        </g>
-                        <g class="fa-ripple-2" fill="none" stroke="#4D85BF" stroke-width="1" stroke-linecap="round">
-                            <path d="M85 245 Q155 237 225 245" opacity="0.26" />
-                            <path d="M250 220 Q315 213 385 220" opacity="0.24" />
-                        </g>
-                        <circle class="fa-bubble-1" cx="332" cy="148" r="2.2" fill="#8AB8E6" opacity="0.35" />
-                        <circle class="fa-bubble-2" cx="344" cy="170" r="1.4" fill="#A9CCF0" opacity="0.3" />
-                        <circle class="fa-bubble-3" cx="318" cy="162" r="1.1" fill="#8AB8E6" opacity="0.3" />
-                    </svg>
-
-                    <div class="absolute inset-x-0 bottom-6 sm:bottom-7 md:bottom-12 z-[6] flex items-center justify-center px-4 md:px-5">
-                        <svg class="w-full max-w-[270px] sm:max-w-[300px] md:max-w-[350px] h-auto fa-fish-swim overflow-visible" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <clipPath id="koiBodyClip">
-                                    <path d="M358,107 C344,91 322,78 292,70 C258,61 215,64 176,77 C146,87 123,98 106,104 L106,122 C125,127 151,136 184,141 C226,147 272,144 309,134 C333,128 349,121 356,115 C359,112 360,109 358,107 Z" />
-                                </clipPath>
-                                <linearGradient id="koiShiroji" x1="220" y1="62" x2="220" y2="148" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FBF8F2" />
-                                    <stop offset="38%" stop-color="#F1EFEA" />
-                                    <stop offset="68%" stop-color="#C8D6E6" />
-                                    <stop offset="88%" stop-color="#6B8FB5" />
-                                    <stop offset="100%" stop-color="#28507D" />
-                                </linearGradient>
-                                <linearGradient id="koiBeniPrimary" x1="250" y1="62" x2="250" y2="132" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#F2764E" />
-                                    <stop offset="32%" stop-color="#DF4D2B" />
-                                    <stop offset="78%" stop-color="#B73219" />
-                                    <stop offset="100%" stop-color="#6D2735" />
-                                </linearGradient>
-                                <linearGradient id="koiBeniSecondary" x1="160" y1="74" x2="160" y2="128" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#EB6A44" />
-                                    <stop offset="45%" stop-color="#D44324" />
-                                    <stop offset="100%" stop-color="#752C3B" />
-                                </linearGradient>
-                                <linearGradient id="koiTailGrad" x1="110" y1="112" x2="28" y2="112" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#EAE8E3" stop-opacity="0.94" />
-                                    <stop offset="38%" stop-color="#D7E0EC" stop-opacity="0.82" />
-                                    <stop offset="76%" stop-color="#6F95BF" stop-opacity="0.54" />
-                                    <stop offset="100%" stop-color="#224E80" stop-opacity="0.22" />
-                                </linearGradient>
-                                <linearGradient id="koiDorsalGrad" x1="215" y1="74" x2="205" y2="32" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#E8E4DC" stop-opacity="0.92" />
-                                    <stop offset="50%" stop-color="#C8D7E8" stop-opacity="0.72" />
-                                    <stop offset="100%" stop-color="#4A77A8" stop-opacity="0.3" />
-                                </linearGradient>
-                                <linearGradient id="koiPectoralGrad" x1="296" y1="124" x2="236" y2="174" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#F5F3EE" stop-opacity="0.95" />
-                                    <stop offset="48%" stop-color="#DCE5F0" stop-opacity="0.82" />
-                                    <stop offset="82%" stop-color="#7DA2C9" stop-opacity="0.5" />
-                                    <stop offset="100%" stop-color="#2A588B" stop-opacity="0.22" />
-                                </linearGradient>
-                                <linearGradient id="koiBackFinGrad" x1="275" y1="130" x2="242" y2="168" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#7F9EC0" stop-opacity="0.65" />
-                                    <stop offset="100%" stop-color="#1E4674" stop-opacity="0.25" />
-                                </linearGradient>
-                                <linearGradient id="koiDorsalSheen" x1="240" y1="64" x2="240" y2="96" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
-                                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                                </linearGradient>
-                                <linearGradient id="koiWaterDepthTint" x1="220" y1="108" x2="220" y2="146" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#0E2E54" stop-opacity="0" />
-                                    <stop offset="65%" stop-color="#0E2E54" stop-opacity="0.24" />
-                                    <stop offset="100%" stop-color="#0B2545" stop-opacity="0.58" />
-                                </linearGradient>
-                                <pattern id="koiScales" x="0" y="0" width="16" height="14" patternUnits="userSpaceOnUse">
-                                    <path d="M0,7 C4,2 10,2 14,7 C10,12 4,12 0,7" fill="none" stroke="#183A61" stroke-width="0.65" opacity="0.16" />
-                                    <path d="M8,0 C12,-5 18,-5 22,0 C18,5 12,5 8,0" fill="none" stroke="#183A61" stroke-width="0.65" opacity="0.14" />
-                                    <path d="M8,14 C12,9 18,9 22,14" fill="none" stroke="#FFFFFF" stroke-width="0.5" opacity="0.14" />
-                                </pattern>
-                            </defs>
-
-                            <ellipse cx="222" cy="178" rx="116" ry="12" fill="#081C36" opacity="0.34" />
-                            <path d="M294,132 C282,148 266,162 250,164 C246,164 247,156 254,148 C263,139 276,133 294,132 Z" fill="url(#koiBackFinGrad)" />
-                            <path d="M225,138 C210,151 196,162 184,163 C179,163 181,154 189,147 C198,140 210,136 225,138 Z" fill="url(#koiPectoralGrad)" opacity="0.82" />
-                            <g stroke="#FFFFFF" stroke-width="0.55" opacity="0.28" stroke-linecap="round">
-                                <path d="M219,140 Q204,151 189,159" />
-                                <path d="M213,140 Q199,149 185,155" />
-                            </g>
-                            <path d="M155,133 C143,143 132,150 123,149 C120,148 123,140 130,135 C137,130 146,129 155,133 Z" fill="url(#koiBackFinGrad)" opacity="0.9" />
-                            <path d="M254,67 C244,48 228,36 212,37 C194,39 178,51 163,68 C178,74 218,74 254,67 Z" fill="url(#koiDorsalGrad)" />
-                            <g stroke="#E9F2FC" stroke-width="0.65" opacity="0.34" stroke-linecap="round">
-                                <path d="M244,67 Q234,50 222,40" />
-                                <path d="M233,67 Q222,50 210,39" />
-                                <path d="M221,68 Q210,52 198,42" />
-                                <path d="M209,69 Q198,55 186,47" />
-                                <path d="M197,71 Q186,59 175,54" />
-                                <path d="M185,73 Q176,64 168,62" />
-                            </g>
-
-                            <g class="fa-tail-sway">
-                                <path d="M110,104 C90,92 66,68 41,58 C32,54 27,60 32,70 C40,86 55,99 66,112 C54,125 40,141 33,157 C29,166 34,172 44,167 C68,155 91,134 110,122 Z" fill="url(#koiTailGrad)" />
-                                <path d="M108,106 C94,102 82,95 72,89 C82,101 84,119 73,134 C84,127 95,123 108,120 Z" fill="#D84A29" opacity="0.22" />
-                                <g stroke="#F0F6FC" stroke-width="0.65" opacity="0.36" stroke-linecap="round">
-                                    <path d="M106,106 Q75,85 40,63" />
-                                    <path d="M105,108 Q76,92 43,74" />
-                                    <path d="M104,110 Q78,99 50,88" />
-                                    <path d="M104,112 Q81,106 59,102" />
-                                    <path d="M104,114 Q81,115 62,115" />
-                                    <path d="M104,116 Q79,124 53,131" />
-                                    <path d="M105,118 Q76,133 44,147" />
-                                    <path d="M106,120 Q75,141 42,160" />
-                                </g>
-                            </g>
-
-                            <g clip-path="url(#koiBodyClip)">
-                                <rect x="102" y="60" width="262" height="92" fill="url(#koiShiroji)" />
-                                <path d="M350,86 C336,74 316,66 294,66 C272,66 254,75 247,91 C242,102 248,114 262,115 C279,116 293,107 308,108 C323,109 336,115 349,106 C356,101 356,92 350,86 Z" fill="url(#koiBeniPrimary)" />
-                                <path d="M236,64 C214,62 192,68 176,78 C166,85 162,99 170,111 C179,124 198,124 214,116 C228,109 238,97 241,82 C243,73 241,66 236,64 Z" fill="url(#koiBeniPrimary)" />
-                                <path d="M156,82 C143,86 131,94 126,105 C122,114 128,122 138,121 C148,120 157,111 161,100 C164,92 162,84 156,82 Z" fill="url(#koiBeniSecondary)" />
-                                <rect x="108" y="64" width="194" height="82" fill="url(#koiScales)" />
-                                <path d="M298,106 C252,112 196,112 114,113" stroke="#183A61" stroke-width="0.9" opacity="0.16" stroke-linecap="round" />
-                                <path d="M306,82 C297,94 295,112 303,128" stroke="#1D4168" stroke-width="1.35" opacity="0.28" stroke-linecap="round" />
-                                <path d="M308,84 C300,96 298,112 305,126" stroke="#FFFFFF" stroke-width="0.8" opacity="0.32" stroke-linecap="round" />
-                                <path d="M316,89 C310,99 309,111 314,122" stroke="#1D4168" stroke-width="0.85" opacity="0.18" stroke-linecap="round" />
-                                <path d="M342,96 C306,70 238,65 162,84 C142,89 124,96 112,102 C140,95 178,86 226,84 C272,82 314,88 342,96 Z" fill="url(#koiDorsalSheen)" />
-                                <rect x="102" y="106" width="262" height="44" fill="url(#koiWaterDepthTint)" />
-                            </g>
-
-                            <path d="M358,107 C344,91 322,78 292,70 C258,61 215,64 176,77 C146,87 123,98 106,104 L106,122 C125,127 151,136 184,141 C226,147 272,144 309,134 C333,128 349,121 356,115 C359,112 360,109 358,107 Z" stroke="#1A4575" stroke-width="0.8" opacity="0.35" />
-
-                            <g>
-                                <circle cx="332" cy="103" r="6.4" fill="#183658" opacity="0.32" />
-                                <circle cx="332.5" cy="102.5" r="5.3" fill="#DDD0B4" />
-                                <circle cx="332.5" cy="102.5" r="4.5" fill="#B59F76" />
-                                <circle cx="333" cy="102.4" r="3.1" fill="#091524" />
-                                <circle cx="331.4" cy="100.8" r="1.45" fill="#FFFFFF" />
-                                <circle cx="334.6" cy="103.8" r="0.6" fill="#C9E2FA" opacity="0.8" />
-                                <ellipse cx="346.5" cy="101.5" rx="1.6" ry="1" transform="rotate(-12 346.5 101.5)" fill="#5E2925" opacity="0.55" />
-                                <path d="M357,112 C352,115 346,116 341,115" stroke="#1E3D60" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
-                                <path d="M349,115 C345,121 339,124 333,125" stroke="#D7DFE9" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
-                                <path d="M344,116 C341,120 337,122 332,122" stroke="#9AB5D2" stroke-width="0.8" stroke-linecap="round" opacity="0.55" />
-                            </g>
-
-                            <g class="fa-fin-flutter">
-                                <path d="M294,129 C280,141 264,151 248,154 C258,142 272,132 294,129 Z" fill="#0D294B" opacity="0.22" />
-                                <path d="M297,125 C282,135 256,154 239,171 C234,176 239,181 247,178 C267,170 288,153 298,136 C301,131 301,126 297,125 Z" fill="url(#koiPectoralGrad)" />
-                                <g stroke="#FFFFFF" stroke-width="0.65" opacity="0.44" stroke-linecap="round">
-                                    <path d="M296,127 Q271,146 242,172" />
-                                    <path d="M296,129 Q274,149 247,174" />
-                                    <path d="M296,131 Q277,152 254,173" />
-                                    <path d="M296,133 Q281,153 263,169" />
-                                    <path d="M295,136 Q285,152 272,163" />
-                                </g>
-                            </g>
-                        </svg>
-                    </div>
-
-                    <div class="absolute inset-x-0 top-[26%] bottom-0 z-[10] overflow-hidden opacity-50">
-                        <div class="fa-wave-front flex w-[200%] h-full">
-                            <svg class="w-1/2 h-full block shrink-0" viewBox="0 0 720 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                                <path fill="#1B497D" d="M0,44 C120,76 240,14 360,44 C480,76 600,14 720,44 L720,320 L0,320 Z" />
-                            </svg>
-                            <svg class="w-1/2 h-full block shrink-0" viewBox="0 0 720 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                                <path fill="#1B497D" d="M0,44 C120,76 240,14 360,44 C480,76 600,14 720,44 L720,320 L0,320 Z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
+            <section aria-label="FishAuction Visual" class="order-first md:order-last md:col-span-5 min-w-0 bg-[#0B2545] flex items-center justify-center min-h-[260px] sm:min-h-[290px] md:min-h-full px-6 md:px-9 select-none">
+                <h2 class="text-3xl font-bold tracking-tight text-white leading-tight text-center cursor-default">
+                    Selamat datang di<br>FishAuction
+                </h2>
             </section>
 
             <section class="order-last md:order-first md:col-span-7 min-w-0 bg-white relative z-10 rounded-t-3xl md:rounded-none -mt-6 md:mt-0 px-6 py-8 sm:px-12 md:py-12 flex flex-col justify-center">
                 <div class="w-full max-w-md mx-auto">
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-medium text-[#174A7C] hover:underline mb-4">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                        </svg>
+                        Kembali ke Beranda
+                    </a>
                     @if (session('status'))
                         <div class="mb-4 font-medium text-sm text-green-600">
                             {{ session('status') }}
@@ -387,15 +57,10 @@
                         </div>
 
                         <div class="mt-4" x-data="{ showPassword: false }">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div class="mb-1.5">
                                 <label for="password" class="block text-sm font-medium text-[#174A7C]">
                                     Password
                                 </label>
-                                @if (Route::has('password.request'))
-                                    <a href="{{ route('password.request') }}" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-[#2FD3A0] hover:bg-[#25b88a] text-[#174A7C] font-semibold text-sm no-underline shadow-sm transition cursor-pointer">
-                                        Lupa password?
-                                    </a>
-                                @endif
                             </div>
                             <div class="relative">
                                 <input
@@ -429,6 +94,13 @@
                                         <li>{{ $message }}</li>
                                     @endforeach
                                 </ul>
+                            @endif
+                            @if (Route::has('password.request'))
+                                <div class="flex justify-end mt-3">
+                                    <a href="{{ route('password.request') }}" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-[#2FD3A0] hover:bg-[#25b88a] text-[#174A7C] font-semibold text-sm no-underline shadow-sm transition cursor-pointer">
+                                        Lupa password?
+                                    </a>
+                                </div>
                             @endif
                         </div>
 

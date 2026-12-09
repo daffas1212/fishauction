@@ -8,9 +8,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
-    /**
-     * Seed the admin account.
-     */
     public function run(): void
     {
         User::updateOrCreate(

@@ -5,13 +5,19 @@
 @section('content')
     <div class="min-h-screen w-full bg-[#E6F0FA] flex flex-col items-center justify-center py-8 px-4 sm:px-6 lg:px-8">
         <div class="w-full max-w-md px-5 py-6 sm:px-6 sm:py-8 bg-white shadow-sm rounded-xl border border-gray-200">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-medium text-[#174A7C] hover:underline mb-4">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                </svg>
+                Kembali ke Beranda
+            </a>
             <div class="mb-6">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-[#174A7C] text-lg font-bold tracking-tight mb-4">
+                <div class="inline-flex items-center gap-2 text-[#174A7C] text-lg font-bold tracking-tight mb-4 cursor-default select-none">
                     <svg class="w-6 h-5 shrink-0" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M26.5 10C23.5 5 18 2.5 12.2 3.2C8.8 3.6 5.8 5.4 3.8 7.6L1 4.8V15.2L3.8 12.4C5.8 14.6 8.8 16.4 12.2 16.8C18 17.5 23.5 15 26.5 10ZM20.5 7.35C19.7544 7.35 19.15 7.95442 19.15 8.7C19.15 9.44558 19.7544 10.05 20.5 10.05C21.2456 10.05 21.85 9.44558 21.85 8.7C21.85 7.95442 21.2456 7.35 20.5 7.35Z" fill="currentColor"/>
                     </svg>
                     <span>FishAuction</span>
-                </a>
+                </div>
                 <h2 class="text-2xl font-bold text-[#174A7C]">Daftar Akun</h2>
                 <p class="text-sm text-[#174A7C] mt-1">Buat akun untuk mulai ikut lelang ikan hias</p>
             </div>
