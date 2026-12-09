@@ -22,5 +22,18 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        User::updateOrCreate(
+            ['email' => 'loki@fishauction.test'],
+            [
+                'username'          => 'loki',
+                'name'              => 'lokiasgaard',
+                'password'          => Hash::make('okil'),
+                'role'              => 'user',
+                'no_telepon'        => '081234567892',
+                'alamat'            => 'Jl. Kalimantan No. 5, Jember, Jawa Timur',
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
