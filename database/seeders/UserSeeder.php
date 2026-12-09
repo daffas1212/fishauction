@@ -19,7 +19,6 @@ class UserSeeder extends Seeder
                 'role'              => 'user',
                 'no_telepon'        => '081234567891',
                 'alamat'            => 'Jl. Karimata No. 10, Jember, Jawa Timur',
-                'email_verified_at' => now(),
             ]
         );
 
@@ -32,7 +31,6 @@ class UserSeeder extends Seeder
                 'role'              => 'user',
                 'no_telepon'        => '081234567892',
                 'alamat'            => 'Jl. Kalimantan No. 5, Jember, Jawa Timur',
-                'email_verified_at' => now(),
             ]
         );
     }
